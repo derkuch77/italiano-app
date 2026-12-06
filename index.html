@@ -11,9 +11,12 @@
   <header>
     <h1>🇮🇹 Italiano</h1>
     <div id="stats" class="stats"></div>
+    <!-- Wechselt zwischen Lernen und Kartenliste -->
+    <button id="btn-toggle-view" class="btn btn-nav">📋 Alle Karten</button>
   </header>
 
-  <main>
+  <!-- ===== Ansicht 1: Lernen ===== -->
+  <main id="learn-view">
     <!-- Die Karteikarte -->
     <section class="card">
       <p class="label">Deutsch</p>
@@ -39,6 +42,14 @@
       <button id="btn-wrong" class="btn btn-wrong">✗ Nicht gewusst</button>
       <button id="btn-right" class="btn btn-right">✓ Gewusst</button>
     </div>
+  </main>
+
+  <!-- ===== Ansicht 2: Alle Karten ===== -->
+  <main id="list-view" class="hidden">
+    <!-- Zusammenfassung: wie viele Karten in welchem Zustand -->
+    <div id="summary" class="summary"></div>
+    <!-- Hier fügt app.js für jede Karte einen Eintrag ein -->
+    <ul id="card-list" class="card-list"></ul>
   </main>
 
   <footer>

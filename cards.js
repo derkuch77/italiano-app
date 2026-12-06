@@ -1,41 +1,59 @@
 // Die Karteikarten. Jede Karte hat:
-//   id   – eine eindeutige Nummer (nie ändern, daran hängt dein Fortschritt)
-//   de   – der deutsche Satz
-//   it   – die italienische Lösung (wird auch vorgelesen)
-//   note – optionaler Hinweis (z. B. weibliche Form)
+//   id    – eine eindeutige Nummer (nie ändern, daran hängt dein Fortschritt)
+//   topic – Themenbereich (wird in "Alle Karten" angezeigt)
+//   de    – der deutsche Satz
+//   it    – die italienische Lösung (wird auch vorgelesen)
+//   note  – optionaler Hinweis (z. B. weibliche Form, Grammatik)
 // Neue Karten kannst du einfach unten anhängen – mit einer neuen id.
 
 const CARDS = [
-  { id: 1,  de: "Wie viel kostet das?", it: "Quanto costa?" },
-  { id: 2,  de: "Ich hätte gern einen Kaffee, bitte.", it: "Vorrei un caffè, per favore." },
-  { id: 3,  de: "Wo ist der Bahnhof?", it: "Dov'è la stazione?" },
-  { id: 4,  de: "Können Sie das bitte wiederholen?", it: "Può ripetere, per favore?" },
-  { id: 5,  de: "Ich verstehe nicht.", it: "Non capisco." },
-  { id: 6,  de: "Ich möchte einen Tisch für zwei Personen reservieren.", it: "Vorrei prenotare un tavolo per due persone." },
-  { id: 7,  de: "Die Rechnung, bitte.", it: "Il conto, per favore." },
-  { id: 8,  de: "Um wie viel Uhr fährt der Zug ab?", it: "A che ora parte il treno?" },
-  { id: 9,  de: "Ich habe mich verlaufen.", it: "Mi sono perso.", note: "Als Frau: Mi sono persa." },
-  { id: 10, de: "Wie komme ich zum Strand?", it: "Come arrivo alla spiaggia?" },
-  { id: 11, de: "Gestern bin ich ins Kino gegangen.", it: "Ieri sono andato al cinema.", note: "Als Frau: sono andata" },
-  { id: 12, de: "Was machst du am Wochenende?", it: "Cosa fai nel fine settimana?" },
-  { id: 13, de: "Ich wohne seit drei Jahren in München.", it: "Abito a Monaco da tre anni." },
-  { id: 14, de: "Hast du Lust, heute Abend essen zu gehen?", it: "Hai voglia di andare a cena stasera?" },
-  { id: 15, de: "Es tut mir leid, ich bin spät dran.", it: "Mi dispiace, sono in ritardo." },
-  { id: 16, de: "Ich bin allergisch gegen Nüsse.", it: "Sono allergico alle noci.", note: "Als Frau: allergica" },
-  { id: 17, de: "Kann ich mit Karte bezahlen?", it: "Posso pagare con la carta?" },
-  { id: 18, de: "Wie ist das Wetter heute?", it: "Che tempo fa oggi?" },
-  { id: 19, de: "Es regnet seit heute Morgen.", it: "Piove da stamattina." },
-  { id: 20, de: "Ich habe Kopfschmerzen.", it: "Ho mal di testa." },
-  { id: 21, de: "Wo ist die nächste Apotheke?", it: "Dov'è la farmacia più vicina?" },
-  { id: 22, de: "Ich suche ein Zimmer für drei Nächte.", it: "Cerco una camera per tre notti." },
-  { id: 23, de: "Ist das Frühstück inbegriffen?", it: "La colazione è inclusa?" },
-  { id: 24, de: "Ich hätte gern eine Fahrkarte nach Rom.", it: "Vorrei un biglietto per Roma." },
-  { id: 25, de: "Wir sehen uns morgen.", it: "Ci vediamo domani." },
-  { id: 26, de: "Was empfehlen Sie mir?", it: "Cosa mi consiglia?" },
-  { id: 27, de: "Könnten Sie mir helfen?", it: "Potrebbe aiutarmi?" },
-  { id: 28, de: "Letztes Jahr habe ich Italien besucht.", it: "L'anno scorso ho visitato l'Italia." },
-  { id: 29, de: "Ich muss jetzt gehen.", it: "Devo andare adesso." },
-  { id: 30, de: "Wann öffnet das Geschäft?", it: "A che ora apre il negozio?" },
-  { id: 31, de: "Ich habe keine Zeit.", it: "Non ho tempo." },
-  { id: 32, de: "Wo kann ich ein Taxi nehmen?", it: "Dove posso prendere un taxi?" },
+  // ---------- Restaurant ----------
+  { id: 101, topic: "Restaurant", de: "Könnten Sie uns einen Tisch am Fenster geben?", it: "Potrebbe darci un tavolo vicino alla finestra?", note: "Condizionale (höfliche Bitte)" },
+  { id: 102, topic: "Restaurant", de: "Wir hätten gern noch eine Flasche stilles Wasser.", it: "Vorremmo ancora una bottiglia d'acqua naturale.", note: "Mit Kohlensäure: frizzante" },
+  { id: 103, topic: "Restaurant", de: "Das Brot? Ich bringe es Ihnen sofort.", it: "Il pane? Glielo porto subito.", note: "glielo = gli/le + lo (Ihnen + es)" },
+  { id: 104, topic: "Restaurant", de: "Das Abendessen war ausgezeichnet, Kompliment an den Koch!", it: "La cena è stata ottima, complimenti al cuoco!" },
+  { id: 105, topic: "Restaurant", de: "Als ich klein war, aßen wir jeden Sonntag bei meiner Großmutter.", it: "Quando ero piccolo, mangiavamo ogni domenica da mia nonna.", note: "Als Frau: piccola · Imperfetto (Gewohnheit)" },
+  { id: 106, topic: "Restaurant", de: "Können wir getrennt bezahlen?", it: "Possiamo pagare separatamente?", note: "Jeder zahlt den gleichen Anteil: pagare alla romana" },
+
+  // ---------- Reise ----------
+  { id: 107, topic: "Reise", de: "Der Zug hatte eine Stunde Verspätung, deshalb habe ich den Anschluss verpasst.", it: "Il treno aveva un'ora di ritardo, quindi ho perso la coincidenza." },
+  { id: 108, topic: "Reise", de: "Wenn ich mehr Zeit hätte, würde ich auch Sizilien besuchen.", it: "Se avessi più tempo, visiterei anche la Sicilia.", note: "Congiuntivo imperfetto + Condizionale" },
+  { id: 109, topic: "Reise", de: "Nächsten Sommer werden wir mit dem Auto durch die Toskana fahren.", it: "L'estate prossima gireremo la Toscana in macchina.", note: "Futuro" },
+  { id: 110, topic: "Reise", de: "Hast du den Reisepass? – Ja, ich habe ihn.", it: "Hai il passaporto? – Sì, ce l'ho." },
+  { id: 111, topic: "Reise", de: "Wir haben das Hotel online gebucht, aber das Zimmer war kleiner als auf den Fotos.", it: "Abbiamo prenotato l'albergo online, ma la camera era più piccola che nelle foto." },
+  { id: 112, topic: "Reise", de: "Könnten Sie mir sagen, wo ich die Fahrkarte entwerten muss?", it: "Potrebbe dirmi dove devo convalidare il biglietto?" },
+  { id: 113, topic: "Reise", de: "Ich werde dich anrufen, sobald ich angekommen bin.", it: "Ti chiamerò appena sarò arrivato.", note: "Als Frau: arrivata · Futuro anteriore" },
+  { id: 114, topic: "Reise", de: "Wir sind bis zum Sonnenuntergang am Strand geblieben.", it: "Siamo rimasti in spiaggia fino al tramonto." },
+  { id: 115, topic: "Reise", de: "Wo hast du die Schlüssel hingelegt? – Ich habe sie auf den Tisch gelegt.", it: "Dove hai messo le chiavi? – Le ho messe sul tavolo.", note: "messe: Partizip passt sich an „le“ an" },
+
+  // ---------- Pronomen ----------
+  { id: 116, topic: "Pronomen", de: "Ich sage es ihm morgen.", it: "Glielo dico domani." },
+  { id: 117, topic: "Pronomen", de: "Hast du noch Kleingeld? – Nein, ich habe keins mehr.", it: "Hai ancora degli spiccioli? – No, non ne ho più." },
+  { id: 118, topic: "Pronomen", de: "Kannst du mir das Buch leihen? Ich gebe es dir nächste Woche zurück.", it: "Puoi prestarmi il libro? Te lo restituisco la settimana prossima." },
+  { id: 119, topic: "Pronomen", de: "Ich habe es geschafft!", it: "Ce l'ho fatta!", note: "farcela = es schaffen" },
+  { id: 120, topic: "Pronomen", de: "Ich denke oft daran.", it: "Ci penso spesso." },
+  { id: 121, topic: "Pronomen", de: "Hast du ihr die Fotos geschickt? – Ja, ich habe sie ihr gestern geschickt.", it: "Le hai mandato le foto? – Sì, gliele ho mandate ieri." },
+  { id: 122, topic: "Pronomen", de: "Wie viele Geschwister hast du? – Ich habe zwei.", it: "Quanti fratelli hai? – Ne ho due." },
+  { id: 123, topic: "Pronomen", de: "Mach dir keine Sorgen, ich kümmere mich darum.", it: "Non ti preoccupare, ci penso io." },
+
+  // ---------- Smalltalk ----------
+  { id: 124, topic: "Smalltalk", de: "Seit wann lernst du Italienisch?", it: "Da quanto tempo studi l'italiano?" },
+  { id: 125, topic: "Smalltalk", de: "Was hast du am Wochenende gemacht? – Nichts Besonderes, ich habe mich ausgeruht.", it: "Cosa hai fatto nel fine settimana? – Niente di speciale, mi sono riposato.", note: "Als Frau: riposata" },
+  { id: 126, topic: "Smalltalk", de: "Früher habe ich in Mailand gewohnt, aber jetzt lebe ich auf dem Land.", it: "Prima abitavo a Milano, ma adesso vivo in campagna.", note: "Imperfetto (früherer Zustand)" },
+  { id: 127, topic: "Smalltalk", de: "Was hast du gerade gemacht, als ich dich angerufen habe?", it: "Cosa stavi facendo quando ti ho chiamato?", note: "Imperfetto + Passato prossimo" },
+  { id: 128, topic: "Smalltalk", de: "Wir kennen uns seit zehn Jahren.", it: "Ci conosciamo da dieci anni." },
+  { id: 129, topic: "Smalltalk", de: "Ich würde gern besser Italienisch sprechen.", it: "Mi piacerebbe parlare meglio l'italiano." },
+  { id: 130, topic: "Smalltalk", de: "Morgen wird es wahrscheinlich regnen.", it: "Domani probabilmente pioverà." },
+  { id: 131, topic: "Smalltalk", de: "Es hat mich sehr gefreut, dich kennenzulernen.", it: "Mi ha fatto molto piacere conoscerti." },
+  { id: 132, topic: "Smalltalk", de: "Wenn das Wetter schön ist, machen wir morgen eine Wanderung.", it: "Se farà bel tempo, domani faremo un'escursione.", note: "Im Italienischen oft beide Teile im Futuro" },
+
+  // ---------- Meinung äußern ----------
+  { id: 133, topic: "Meinung", de: "Meiner Meinung nach ist das Leben in der Stadt zu teuer.", it: "Secondo me la vita in città è troppo cara." },
+  { id: 134, topic: "Meinung", de: "Ich bin nicht einverstanden, ich sehe das anders.", it: "Non sono d'accordo, la vedo diversamente." },
+  { id: 135, topic: "Meinung", de: "Ich glaube, dass du recht hast.", it: "Credo che tu abbia ragione.", note: "Nach „credo che“ folgt der Congiuntivo" },
+  { id: 136, topic: "Meinung", de: "An deiner Stelle würde ich das Angebot annehmen.", it: "Al tuo posto accetterei l'offerta." },
+  { id: 137, topic: "Meinung", de: "Der Film hat mir gefallen, aber das Ende war ein bisschen enttäuschend.", it: "Il film mi è piaciuto, ma il finale era un po' deludente." },
+  { id: 138, topic: "Meinung", de: "Ehrlich gesagt hatte ich mehr erwartet.", it: "Sinceramente mi aspettavo di più." },
+  { id: 139, topic: "Meinung", de: "Es kommt darauf an, wie viel es kostet.", it: "Dipende da quanto costa." },
+  { id: 140, topic: "Meinung", de: "Könntest du mir einen Rat geben? Ich weiß nicht, was ich machen soll.", it: "Potresti darmi un consiglio? Non so cosa fare." },
 ];

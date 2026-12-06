@@ -135,3 +135,122 @@ footer {
   padding: 12px;
   cursor: pointer;
 }
+
+/* ---------- Umschalt-Knopf oben ---------- */
+.btn-nav {
+  width: auto;
+  min-height: 56px;
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  background: #fff;
+  color: #2f5d8a;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* ---------- Ansicht "Alle Karten" ---------- */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.card-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list-item {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  border-left: 8px solid #ccc; /* Farbe je nach Lernstand */
+}
+
+.list-item.st-new    { border-left-color: #b0b0b0; }
+.list-item.st-weak   { border-left-color: #c0392b; }
+.list-item.st-medium { border-left-color: #e67e22; }
+.list-item.st-strong { border-left-color: #1e8449; }
+
+.list-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.list-de {
+  font-size: 1.25rem;
+  margin: 0 0 4px;
+}
+
+.list-it {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #0b6e4f;
+  margin: 0;
+}
+
+.list-note {
+  font-size: 1rem;
+  color: #666;
+  font-style: italic;
+  margin: 4px 0 0;
+}
+
+.list-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.counts {
+  color: #555;
+  font-size: 1rem;
+}
+
+.topic {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #888;
+}
+
+/* Abzeichen mit dem Lernstand */
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+}
+.badge.st-new    { background: #b0b0b0; }
+.badge.st-weak   { background: #c0392b; }
+.badge.st-medium { background: #e67e22; }
+.badge.st-strong { background: #1e8449; }
+
+/* Fortschrittspunkte: ●●●○○ = Fach 3 von 5 */
+.dots {
+  letter-spacing: 3px;
+  color: #2f5d8a;
+  font-size: 1.1rem;
+}
+
+.btn-speak-small {
+  border: none;
+  background: #e8eef5;
+  border-radius: 12px;
+  font-size: 1.4rem;
+  min-width: 56px;
+  min-height: 56px;
+  cursor: pointer;
+  touch-action: manipulation;
+}

@@ -19,18 +19,25 @@ const RECENT_SIZE = 4; // die letzten 4 Karten nicht direkt wiederholen
 // ---------- Fortschritt laden & speichern (localStorage) ----------
 
 function loadProgress() {
+  let saved;
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
   } catch (e) {
-    return {};
+    saved = {};
   }
+  // Einträge von Karten, die es nicht mehr gibt, aufräumen
+  const validIds = new Set(CARDS.map(c => String(c.id)));
+  for (const id of Object.keys(saved)) {
+    if (!validIds.has(id)) delete saved[id];
+  }
+  return saved;
 }
 
 function saveProgress() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
 }
 
-// progress sieht z. B. so aus: { "3": { box: 2, right: 4, wrong: 1 } }
+// progress sieht z. B. so aus: { "103": { box: 2, right: 4, wrong: 1 } }
 let progress = loadProgress();
 
 function getState(card) {
@@ -38,6 +45,15 @@ function getState(card) {
     progress[card.id] = { box: START_BOX, right: 0, wrong: 0 };
   }
   return progress[card.id];
+}
+
+// Lernstand einer Karte in Worten (für Liste und Farben)
+function getStatus(card) {
+  const s = getState(card);
+  if (s.right + s.wrong === 0) return { key: "st-new",    text: "Neu" };
+  if (s.box === 0)             return { key: "st-weak",   text: "Wiederholen" };
+  if (s.box >= 3)              return { key: "st-strong", text: "Sicher" };
+  return                              { key: "st-medium", text: "In Arbeit" };
 }
 
 // ---------- Nächste Karte auswählen ----------
@@ -60,7 +76,7 @@ function pickNextCard() {
   return candidates[candidates.length - 1];
 }
 
-// ---------- Anzeige ----------
+// ---------- Anzeige: Lernen ----------
 
 const el = id => document.getElementById(id);
 
@@ -102,19 +118,96 @@ function rate(knewIt) {
 
 function updateStats() {
   // "Sicher" = Karte ist in Fach 3 oder 4
-  const learned = CARDS.filter(c => getState(c).box >= 3).length;
+  const learned = CARDS.filter(c => getStatus(c).key === "st-strong").length;
   el("stats").textContent = `Sicher: ${learned} / ${CARDS.length}`;
+}
+
+// ---------- Anzeige: Alle Karten ----------
+
+// Hilfsfunktion: ein HTML-Element mit Klasse und Text erzeugen
+function make(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function renderList() {
+  // Zusammenfassung oben: Anzahl pro Lernstand
+  const groups = [
+    { key: "st-weak",   text: "Wiederholen" },
+    { key: "st-medium", text: "In Arbeit" },
+    { key: "st-strong", text: "Sicher" },
+    { key: "st-new",    text: "Neu" },
+  ];
+  const summary = el("summary");
+  summary.innerHTML = "";
+  for (const g of groups) {
+    const n = CARDS.filter(c => getStatus(c).key === g.key).length;
+    summary.appendChild(make("span", "badge " + g.key, `${g.text}: ${n}`));
+  }
+
+  // Die Liste selbst
+  const list = el("card-list");
+  list.innerHTML = "";
+  for (const card of CARDS) {
+    const state = getState(card);
+    const status = getStatus(card);
+
+    const li = make("li", "list-item " + status.key);
+
+    // Oben: Thema + Lernstand
+    const top = make("div", "list-top");
+    top.appendChild(make("span", "topic", card.topic || ""));
+    top.appendChild(make("span", "badge " + status.key, status.text));
+    li.appendChild(top);
+
+    // Die Sätze
+    li.appendChild(make("p", "list-de", card.de));
+    li.appendChild(make("p", "list-it", card.it));
+    if (card.note) li.appendChild(make("p", "list-note", card.note));
+
+    // Unten: Fach-Punkte, Zähler, Vorlese-Knopf
+    const bottom = make("div", "list-bottom");
+    // Fach 0 = 1 Punkt ... Fach 4 = 5 Punkte; neue Karten = keine Punkte
+    const filled = status.key === "st-new" ? 0 : state.box + 1;
+    const info = make("div");
+    info.appendChild(make("span", "dots", "●".repeat(filled) + "○".repeat(5 - filled)));
+    info.appendChild(make("span", "counts", `   ✓ ${state.right}   ✗ ${state.wrong}`));
+    bottom.appendChild(info);
+
+    const speakBtn = make("button", "btn-speak-small", "🔊");
+    speakBtn.setAttribute("aria-label", "Vorlesen");
+    speakBtn.addEventListener("click", () => speak(card.it, 0.9));
+    bottom.appendChild(speakBtn);
+    li.appendChild(bottom);
+
+    list.appendChild(li);
+  }
+}
+
+// ---------- Zwischen den Ansichten wechseln ----------
+
+let showingList = false;
+
+function toggleView() {
+  showingList = !showingList;
+  el("learn-view").classList.toggle("hidden", showingList);
+  el("list-view").classList.toggle("hidden", !showingList);
+  el("btn-toggle-view").textContent = showingList ? "🎓 Lernen" : "📋 Alle Karten";
+  if (showingList) renderList();
+  window.scrollTo(0, 0);
 }
 
 // ---------- Sprachausgabe ----------
 
-function speak(rate) {
+function speak(text, rate) {
   if (!("speechSynthesis" in window)) {
     alert("Dein Browser unterstützt leider keine Sprachausgabe.");
     return;
   }
   window.speechSynthesis.cancel(); // laufende Ausgabe stoppen
-  const u = new SpeechSynthesisUtterance(currentCard.it);
+  const u = new SpeechSynthesisUtterance(text);
   u.lang = "it-IT";
   u.rate = rate;
   // Wenn vorhanden, gezielt eine italienische Stimme wählen
@@ -131,14 +224,16 @@ if ("speechSynthesis" in window) speechSynthesis.getVoices();
 el("btn-reveal").addEventListener("click", reveal);
 el("btn-right").addEventListener("click", () => rate(true));
 el("btn-wrong").addEventListener("click", () => rate(false));
-el("btn-speak").addEventListener("click", () => speak(0.9));
-el("btn-speak-slow").addEventListener("click", () => speak(0.6));
+el("btn-speak").addEventListener("click", () => speak(currentCard.it, 0.9));
+el("btn-speak-slow").addEventListener("click", () => speak(currentCard.it, 0.6));
+el("btn-toggle-view").addEventListener("click", toggleView);
 el("btn-reset").addEventListener("click", () => {
   if (confirm("Wirklich den gesamten Lernfortschritt löschen?")) {
     progress = {};
     saveProgress();
     recent = [];
     showCard();
+    if (showingList) renderList();
   }
 });
 
