@@ -56,15 +56,85 @@ function getStatus(card) {
   return                              { key: "st-medium", text: "In Arbeit" };
 }
 
+// ---------- Grammatik-Auswahl ----------
+
+// Die Grammatik-Themen in der Reihenfolge der Knöpfe.
+// Die Namen müssen genau zu "gr" in cards.js passen.
+const GRAMMAR = ["Presente", "Passato prossimo", "Imperfetto", "Futuro",
+                 "Condizionale", "Congiuntivo", "Pronomen"];
+const GRAMMAR_KEY = "italiano-grammatik-v1";
+
+// Welche Themen ausgewählt sind. Leer = alle Themen.
+// Man kann mehrere gleichzeitig auswählen (z. B. Imperfetto + Passato prossimo).
+let selectedGrammar = new Set(loadGrammar());
+
+function loadGrammar() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(GRAMMAR_KEY)) || [];
+    return saved.filter(g => GRAMMAR.includes(g));
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveGrammar() {
+  localStorage.setItem(GRAMMAR_KEY, JSON.stringify([...selectedGrammar]));
+}
+
+// Alle Karten, die zur aktuellen Grammatik-Auswahl passen
+function activeCards() {
+  if (selectedGrammar.size === 0) return CARDS;
+  return CARDS.filter(c => selectedGrammar.has(c.gr));
+}
+
+// Text wie "Imperfetto + Futuro" oder "Alle Themen"
+function selectionText() {
+  return selectedGrammar.size === 0
+    ? "Alle Themen"
+    : GRAMMAR.filter(g => selectedGrammar.has(g)).join(" + ");
+}
+
+function toggleGrammar(g) {
+  if (g === "all") {
+    selectedGrammar.clear();
+  } else if (selectedGrammar.has(g)) {
+    selectedGrammar.delete(g);
+  } else {
+    selectedGrammar.add(g);
+  }
+  // Alle Themen einzeln angetippt = dasselbe wie "Alle"
+  if (selectedGrammar.size === GRAMMAR.length) selectedGrammar.clear();
+  saveGrammar();
+  renderChips();
+  recent = [];
+  showCard(); // sofort eine Karte aus der neuen Auswahl zeigen
+}
+
+function renderChips() {
+  const box = el("grammar-chips");
+  box.innerHTML = "";
+  const entries = [["all", "Alle", CARDS.length]]
+    .concat(GRAMMAR.map(g => [g, g, CARDS.filter(c => c.gr === g).length]));
+  for (const [key, text, n] of entries) {
+    const chip = make("button", "chip", text);
+    chip.appendChild(make("span", "count", String(n)));
+    const isActive = key === "all" ? selectedGrammar.size === 0 : selectedGrammar.has(key);
+    if (isActive) chip.classList.add("active");
+    chip.addEventListener("click", () => toggleGrammar(key));
+    box.appendChild(chip);
+  }
+}
+
 // ---------- Nächste Karte auswählen ----------
 
 let recent = [];       // zuletzt gezeigte Karten-IDs
 let currentCard = null;
 
 function pickNextCard() {
-  // Kandidaten: alle Karten, die nicht gerade erst dran waren
-  let candidates = CARDS.filter(c => !recent.includes(c.id));
-  if (candidates.length === 0) candidates = CARDS;
+  // Kandidaten: Karten der gewählten Grammatik, die nicht gerade erst dran waren
+  const pool = activeCards();
+  let candidates = pool.filter(c => !recent.includes(c.id));
+  if (candidates.length === 0) candidates = pool;
 
   // Zufällig ziehen, aber gewichtet nach Fach
   const total = candidates.reduce((sum, c) => sum + WEIGHTS[getState(c).box], 0);
@@ -85,6 +155,7 @@ function showCard() {
   recent.push(currentCard.id);
   if (recent.length > RECENT_SIZE) recent.shift();
 
+  el("card-tag").textContent = currentCard.gr;
   el("german").textContent = currentCard.de;
   el("italian").textContent = currentCard.it;
   el("note").textContent = currentCard.note || "";
@@ -118,8 +189,10 @@ function rate(knewIt) {
 
 function updateStats() {
   // "Sicher" = Karte ist in Fach 3 oder 4
-  const learned = CARDS.filter(c => getStatus(c).key === "st-strong").length;
-  el("stats").textContent = `Sicher: ${learned} / ${CARDS.length}`;
+  // (gezählt wird nur in der aktuellen Grammatik-Auswahl)
+  const pool = activeCards();
+  const learned = pool.filter(c => getStatus(c).key === "st-strong").length;
+  el("stats").textContent = `Sicher: ${learned} / ${pool.length}`;
 }
 
 // ---------- Anzeige: Alle Karten ----------
@@ -150,12 +223,17 @@ function renderList() {
     { key: "st-strong", text: "Sicher" },
     { key: "st-new",    text: "Neu" },
   ];
+  // Die Liste zeigt nur Karten der gewählten Grammatik
+  const pool = activeCards();
+  el("list-hint").textContent =
+    `Grammatik: ${selectionText()} · ${pool.length} Karten (auf der Lernseite änderbar)`;
+
   const summary = el("summary");
   summary.innerHTML = "";
   for (const g of groups) {
     const n = g.key === "all"
-      ? CARDS.length
-      : CARDS.filter(c => getStatus(c).key === g.key).length;
+      ? pool.length
+      : pool.filter(c => getStatus(c).key === g.key).length;
     const btn = make("button", "badge filter-btn " + g.key, `${g.text}: ${n}`);
     if (g.key === activeFilter) btn.classList.add("active");
     // Nochmal auf den aktiven Filter tippen = wieder alle anzeigen
@@ -167,7 +245,7 @@ function renderList() {
   // Die Liste selbst
   const list = el("card-list");
   list.innerHTML = "";
-  const visible = CARDS.filter(c =>
+  const visible = pool.filter(c =>
     activeFilter === "all" || getStatus(c).key === activeFilter);
   if (visible.length === 0) {
     list.appendChild(make("li", "empty-msg", "Keine Karten in dieser Gruppe."));
@@ -180,7 +258,7 @@ function renderList() {
 
     // Oben: Thema + Lernstand
     const top = make("div", "list-top");
-    top.appendChild(make("span", "topic", card.topic || ""));
+    top.appendChild(make("span", "topic", `${card.gr} · ${card.topic || ""}`));
     top.appendChild(make("span", "badge " + status.key, status.text));
     li.appendChild(top);
 
@@ -261,4 +339,5 @@ el("btn-reset").addEventListener("click", () => {
 });
 
 // Los geht's!
+renderChips();
 showCard();

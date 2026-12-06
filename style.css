@@ -1,11 +1,29 @@
-/* Grundeinstellungen */
+/* =================================================================
+   Design "Riviera": Mittelmeerblau, Weiß, Zitronengelb
+   Die wichtigsten Farben stehen hier oben als Variablen –
+   wenn du eine Farbe ändern willst, reicht es, sie hier zu ändern.
+   ================================================================= */
+:root {
+  --blau:        #0a5ea8;
+  --blau-hell:   #1f8ee0;
+  --blau-text:   #0f2d45;
+  --blau-grau:   #5a8db8;
+  --zitrone:     #fff4b8;
+  --zitrone-text:#7a5b00;
+  --tuerkis:     #0f9a80;
+  --koralle:     #ec5b48;
+  --orange:      #f2a516;
+  --grau:        #9fb6c8;
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: #f4f1ea;
-  color: #222;
+  background: linear-gradient(170deg, #d7eefb 0%, #eef8fd 45%, #fffbea 100%);
+  background-attachment: fixed;
+  color: var(--blau-text);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -29,96 +47,194 @@ header {
 h1 {
   margin: 8px 0;
   font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--blau);
 }
 
 .stats {
-  font-size: 1.1rem;
-  color: #555;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--blau);
+  background: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(10, 94, 168, 0.12);
 }
 
-/* Die Karteikarte */
+.hidden { display: none !important; }
+
+/* ---------- Grammatik-Auswahl auf der Startseite ---------- */
+.grammar-box { margin: 14px 0 4px; }
+
+.grammar-title {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--blau-grau);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  border: 2px solid #cfe3f3;
+  background: #fff;
+  color: var(--blau);
+  border-radius: 999px;
+  padding: 10px 16px;
+  min-height: 48px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+}
+.chip:active { transform: scale(0.96); }
+.chip .count { opacity: 0.6; font-weight: 500; margin-left: 4px; }
+
+/* Ausgewählter Chip: blau gefüllt mit Häkchen */
+.chip.active {
+  background: linear-gradient(135deg, var(--blau-hell), var(--blau));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(10, 94, 168, 0.3);
+}
+.chip.active::before { content: "✓ "; }
+.chip.active .count { opacity: 0.85; }
+
+/* ---------- Die Karteikarte ---------- */
 .card {
   background: #fff;
-  border-radius: 20px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  border-radius: 28px;
+  box-shadow: 0 20px 40px rgba(10, 94, 168, 0.15);
   padding: 32px 28px;
   margin: 16px 0 20px;
   min-height: 280px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Die kleine Zitronen-Sonne oben rechts */
+.card::after {
+  content: "";
+  position: absolute;
+  right: -50px;
+  top: -50px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3a3 0%, #ffe45c 60%, transparent 61%);
+  opacity: 0.55;
+  pointer-events: none;
 }
 
 .label {
   margin: 0 0 6px;
   font-size: 0.95rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #888;
+  color: var(--blau-grau);
+}
+
+/* Grammatik-Thema der aktuellen Karte */
+.card-tag {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e6f1fa;
+  color: var(--blau);
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .german {
   font-size: 2rem;
   line-height: 1.35;
+  font-weight: 500;
   margin: 0 0 24px;
+  padding-right: 60px; /* Platz für die Sonne */
 }
 
 .solution {
-  border-top: 2px dashed #ddd;
+  border-top: 2px solid #e6f1fa;
   padding-top: 20px;
 }
 
 .italian {
   font-size: 2rem;
   line-height: 1.35;
-  font-weight: 600;
-  color: #0b6e4f;
+  font-weight: 800;
+  color: var(--blau);
   margin: 0 0 8px;
 }
 
 .note {
   font-size: 1.1rem;
-  color: #666;
+  color: #6b8aa3;
   font-style: italic;
   margin: 0 0 16px;
 }
 
-.hidden { display: none; }
-
-/* Knöpfe: groß und gut antippbar */
+/* ---------- Knöpfe: groß und gut antippbar ---------- */
 .btn {
   border: none;
-  border-radius: 16px;
+  border-radius: 20px;
   font-size: 1.4rem;
-  font-weight: 600;
+  font-weight: 700;
   padding: 22px 16px;
   min-height: 72px;
   cursor: pointer;
   width: 100%;
+  color: #fff;
   touch-action: manipulation; /* verhindert Zoom bei Doppeltippen */
 }
-
 .btn:active { transform: scale(0.98); }
 
-.btn-reveal { background: #2f5d8a; color: #fff; }
-
-.rate-row {
-  display: flex;
-  gap: 16px;
+.btn-reveal {
+  background: linear-gradient(135deg, var(--blau-hell), var(--blau));
+  box-shadow: 0 10px 24px rgba(10, 94, 168, 0.35);
 }
 
-.btn-wrong { background: #c0392b; color: #fff; }
-.btn-right { background: #1e8449; color: #fff; }
+.rate-row { display: flex; gap: 16px; }
 
-.speak-row {
-  display: flex;
-  gap: 12px;
+.btn-right {
+  background: linear-gradient(135deg, #21c4a2, var(--tuerkis));
+  box-shadow: 0 10px 24px rgba(15, 154, 128, 0.3);
 }
+.btn-wrong {
+  background: linear-gradient(135deg, #ff8a74, var(--koralle));
+  box-shadow: 0 10px 24px rgba(236, 91, 72, 0.3);
+}
+
+.speak-row { display: flex; gap: 12px; }
 
 .btn-speak {
-  background: #e8eef5;
-  color: #2f5d8a;
+  background: var(--zitrone);
+  color: var(--zitrone-text);
   font-size: 1.2rem;
   min-height: 60px;
   padding: 14px;
 }
+
+.btn-nav {
+  width: auto;
+  min-height: 56px;
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  background: #fff;
+  color: var(--blau);
+  box-shadow: 0 6px 16px rgba(10, 94, 168, 0.15);
+}
+
+#btn-back { margin-top: 12px; }
 
 footer {
   margin-top: auto;
@@ -129,51 +245,37 @@ footer {
 .btn-link {
   background: none;
   border: none;
-  color: #888;
+  color: #7f97ab;
   text-decoration: underline;
   font-size: 1rem;
   padding: 12px;
   cursor: pointer;
 }
 
-/* ---------- Umschalt-Knopf oben ---------- */
-.btn-nav {
-  width: auto;
-  min-height: 56px;
-  padding: 12px 20px;
-  font-size: 1.1rem;
-  background: #fff;
-  color: #2f5d8a;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+/* ---------- Ansicht "Alle Karten" ---------- */
+.list-hint {
+  margin: 14px 0 0;
+  color: var(--blau-grau);
+  font-size: 1rem;
 }
 
-/* ---------- Ansicht "Alle Karten" ---------- */
 .summary {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 16px 0;
+  margin: 12px 0 16px;
 }
 
-.card-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
+.card-list { list-style: none; padding: 0; margin: 0; }
 
 .list-item {
   background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border-radius: 22px;
+  box-shadow: 0 8px 20px rgba(10, 94, 168, 0.08);
   padding: 18px 20px;
   margin-bottom: 12px;
   border-left: 8px solid #ccc; /* Farbe je nach Lernstand */
 }
-
-.list-item.st-new    { border-left-color: #b0b0b0; }
-.list-item.st-weak   { border-left-color: #c0392b; }
-.list-item.st-medium { border-left-color: #e67e22; }
-.list-item.st-strong { border-left-color: #1e8449; }
 
 .list-top {
   display: flex;
@@ -184,24 +286,9 @@ footer {
   flex-wrap: wrap;
 }
 
-.list-de {
-  font-size: 1.25rem;
-  margin: 0 0 4px;
-}
-
-.list-it {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #0b6e4f;
-  margin: 0;
-}
-
-.list-note {
-  font-size: 1rem;
-  color: #666;
-  font-style: italic;
-  margin: 4px 0 0;
-}
+.list-de { font-size: 1.25rem; margin: 0 0 4px; }
+.list-it { font-size: 1.25rem; font-weight: 800; color: var(--blau); margin: 0; }
+.list-note { font-size: 1rem; color: #6b8aa3; font-style: italic; margin: 4px 0 0; }
 
 .list-bottom {
   display: flex;
@@ -211,42 +298,59 @@ footer {
   margin-top: 10px;
 }
 
-.counts {
-  color: #555;
-  font-size: 1rem;
-}
+.counts { color: #55708a; font-size: 1rem; }
 
 .topic {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #888;
+  color: #7f97ab;
 }
 
-/* Abzeichen mit dem Lernstand */
+/* Abzeichen / Filter-Knöpfe mit dem Lernstand */
 .badge {
   display: inline-block;
   border-radius: 999px;
   padding: 6px 14px;
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 700;
   color: #fff;
 }
-.badge.st-new    { background: #b0b0b0; }
-.badge.st-weak   { background: #c0392b; }
-.badge.st-medium { background: #e67e22; }
-.badge.st-strong { background: #1e8449; }
+
+.filter-btn {
+  border: 3px solid transparent;
+  font-size: 1.05rem;
+  padding: 12px 18px;
+  min-height: 52px;
+  cursor: pointer;
+  opacity: 0.7;
+  touch-action: manipulation;
+}
+/* Der gerade gewählte Filter: voll sichtbar, mit dunklem Rand */
+.filter-btn.active {
+  opacity: 1;
+  border-color: var(--blau-text);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Farben je Lernstand */
+.badge.all       { background: var(--blau); }
+.badge.st-weak   { background: var(--koralle); }
+.badge.st-medium { background: var(--orange); }
+.badge.st-strong { background: var(--tuerkis); }
+.badge.st-new    { background: var(--grau); }
+
+.list-item.st-weak   { border-left-color: var(--koralle); }
+.list-item.st-medium { border-left-color: var(--orange); }
+.list-item.st-strong { border-left-color: var(--tuerkis); }
+.list-item.st-new    { border-left-color: #cfdde8; }
 
 /* Fortschrittspunkte: ●●●○○ = Fach 3 von 5 */
-.dots {
-  letter-spacing: 3px;
-  color: #2f5d8a;
-  font-size: 1.1rem;
-}
+.dots { letter-spacing: 3px; color: var(--blau); font-size: 1.1rem; }
 
 .btn-speak-small {
   border: none;
-  background: #e8eef5;
+  background: var(--zitrone);
   border-radius: 12px;
   font-size: 1.4rem;
   min-width: 56px;
@@ -255,30 +359,9 @@ footer {
   touch-action: manipulation;
 }
 
-/* Abstand für den Zurück-Knopf in der Kartenliste */
-#btn-back { margin-top: 12px; }
-
-/* ---------- Filter-Knöpfe in "Alle Karten" ---------- */
-.filter-btn {
-  border: 3px solid transparent;
-  font-size: 1.05rem;
-  padding: 12px 18px;
-  min-height: 52px;
-  cursor: pointer;
-  opacity: 0.75;
-  touch-action: manipulation;
-}
-.badge.all { background: #2f5d8a; }
-/* Der gerade gewählte Filter: voll sichtbar, mit dunklem Rand */
-.filter-btn.active {
-  opacity: 1;
-  border-color: #222;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
-}
-
 .empty-msg {
   text-align: center;
-  color: #777;
+  color: #7f97ab;
   font-size: 1.2rem;
   padding: 32px 0;
 }
