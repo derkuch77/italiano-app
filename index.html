@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sorgt dafür, dass die Seite auf Tablet/Handy richtig skaliert -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Italiano – Karteikarten</title>
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+  <header>
+    <h1>🇮🇹 Italiano</h1>
+    <div id="stats" class="stats"></div>
+    <!-- Wechselt zwischen Lernen und Kartenliste -->
+    <button id="btn-toggle-view" class="btn btn-nav">📋 Alle Karten</button>
+  </header>
+
+  <!-- ===== Ansicht 1: Lernen ===== -->
+  <main id="learn-view">
+    <!-- Grammatik-Auswahl: app.js erzeugt hier die Knöpfe -->
+    <section class="grammar-box">
+      <p class="grammar-title">Grammatik üben</p>
+      <div id="grammar-chips" class="chips"></div>
+    </section>
+
+    <!-- Die Karteikarte -->
+    <section class="card">
+      <span id="card-tag" class="card-tag"></span>
+      <p class="label">Deutsch</p>
+      <p id="german" class="german"></p>
+
+      <!-- Die Lösung ist anfangs versteckt -->
+      <div id="solution" class="solution hidden">
+        <p class="label">Italienisch</p>
+        <p id="italian" class="italian"></p>
+        <p id="note" class="note"></p>
+        <div class="speak-row">
+          <button id="btn-speak" class="btn btn-speak">🔊 Vorlesen</button>
+          <button id="btn-speak-slow" class="btn btn-speak">🐢 Langsam</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Knopf zum Aufdecken -->
+    <button id="btn-reveal" class="btn btn-reveal">Lösung zeigen</button>
+
+    <!-- Knöpfe zum Bewerten (erst nach dem Aufdecken sichtbar) -->
+    <div id="rate-row" class="rate-row hidden">
+      <button id="btn-wrong" class="btn btn-wrong">✗ Nicht gewusst</button>
+      <button id="btn-right" class="btn btn-right">✓ Gewusst</button>
+    </div>
+  </main>
+
+  <!-- ===== Ansicht 2: Alle Karten ===== -->
+  <main id="list-view" class="hidden">
+    <!-- Großer Knopf zurück zur Hauptansicht -->
+    <button id="btn-back" class="btn btn-reveal">← Zurück zum Lernen</button>
+    <!-- Grammatik-Auswahl (dieselbe wie auf der Lernseite) -->
+    <section class="grammar-box">
+      <p class="grammar-title">Grammatik</p>
+      <div id="grammar-chips-list" class="chips"></div>
+    </section>
+    <!-- Filter-Knöpfe: wie viele Karten in welchem Zustand (antippbar) -->
+    <p class="grammar-title status-title">Lernstand</p>
+    <div id="summary" class="summary"></div>
+    <!-- Hier fügt app.js für jede Karte einen Eintrag ein -->
+    <ul id="card-list" class="card-list"></ul>
+  </main>
+
+  <footer>
+    <button id="btn-reset" class="btn-link">Fortschritt zurücksetzen</button>
+  </footer>
+
+  <!-- Erst die Sätze laden, dann die Logik.
+       Das "?v=6" ist eine Versionsnummer: Bei jeder Änderung an den Dateien
+       um eins erhöhen, damit der Browser nicht die alte Version aus dem
+       Zwischenspeicher nimmt. -->
+  <script src="cards.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+</body>
+</html>
