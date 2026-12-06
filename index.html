@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sorgt dafür, dass die Seite auf Tablet/Handy richtig skaliert -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Italiano – Karteikarten</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🇮🇹 Italiano</h1>
+    <div id="stats" class="stats"></div>
+  </header>
+
+  <main>
+    <!-- Die Karteikarte -->
+    <section class="card">
+      <p class="label">Deutsch</p>
+      <p id="german" class="german"></p>
+
+      <!-- Die Lösung ist anfangs versteckt -->
+      <div id="solution" class="solution hidden">
+        <p class="label">Italienisch</p>
+        <p id="italian" class="italian"></p>
+        <p id="note" class="note"></p>
+        <div class="speak-row">
+          <button id="btn-speak" class="btn btn-speak">🔊 Vorlesen</button>
+          <button id="btn-speak-slow" class="btn btn-speak">🐢 Langsam</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Knopf zum Aufdecken -->
+    <button id="btn-reveal" class="btn btn-reveal">Lösung zeigen</button>
+
+    <!-- Knöpfe zum Bewerten (erst nach dem Aufdecken sichtbar) -->
+    <div id="rate-row" class="rate-row hidden">
+      <button id="btn-wrong" class="btn btn-wrong">✗ Nicht gewusst</button>
+      <button id="btn-right" class="btn btn-right">✓ Gewusst</button>
+    </div>
+  </main>
+
+  <footer>
+    <button id="btn-reset" class="btn-link">Fortschritt zurücksetzen</button>
+  </footer>
+
+  <!-- Erst die Sätze laden, dann die Logik -->
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
