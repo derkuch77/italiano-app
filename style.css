@@ -254,3 +254,6 @@ footer {
   cursor: pointer;
   touch-action: manipulation;
 }
+
+/* Abstand für den Zurück-Knopf in der Kartenliste */
+#btn-back { margin-top: 12px; }

@@ -227,6 +227,7 @@ el("btn-wrong").addEventListener("click", () => rate(false));
 el("btn-speak").addEventListener("click", () => speak(currentCard.it, 0.9));
 el("btn-speak-slow").addEventListener("click", () => speak(currentCard.it, 0.6));
 el("btn-toggle-view").addEventListener("click", toggleView);
+el("btn-back").addEventListener("click", toggleView);
 el("btn-reset").addEventListener("click", () => {
   if (confirm("Wirklich den gesamten Lernfortschritt löschen?")) {
     progress = {};
