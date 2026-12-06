@@ -132,9 +132,19 @@ function make(tag, className, text) {
   return node;
 }
 
+// Welcher Filter gerade aktiv ist: "all" = alle Karten,
+// sonst z. B. "st-weak" = nur Karten zum Wiederholen
+let activeFilter = "all";
+
+function setFilter(key) {
+  activeFilter = key;
+  renderList();
+}
+
 function renderList() {
-  // Zusammenfassung oben: Anzahl pro Lernstand
+  // Filter-Knöpfe oben: Anzahl pro Lernstand, antippbar
   const groups = [
+    { key: "all",       text: "Alle" },
     { key: "st-weak",   text: "Wiederholen" },
     { key: "st-medium", text: "In Arbeit" },
     { key: "st-strong", text: "Sicher" },
@@ -143,14 +153,26 @@ function renderList() {
   const summary = el("summary");
   summary.innerHTML = "";
   for (const g of groups) {
-    const n = CARDS.filter(c => getStatus(c).key === g.key).length;
-    summary.appendChild(make("span", "badge " + g.key, `${g.text}: ${n}`));
+    const n = g.key === "all"
+      ? CARDS.length
+      : CARDS.filter(c => getStatus(c).key === g.key).length;
+    const btn = make("button", "badge filter-btn " + g.key, `${g.text}: ${n}`);
+    if (g.key === activeFilter) btn.classList.add("active");
+    // Nochmal auf den aktiven Filter tippen = wieder alle anzeigen
+    btn.addEventListener("click", () =>
+      setFilter(g.key === activeFilter ? "all" : g.key));
+    summary.appendChild(btn);
   }
 
   // Die Liste selbst
   const list = el("card-list");
   list.innerHTML = "";
-  for (const card of CARDS) {
+  const visible = CARDS.filter(c =>
+    activeFilter === "all" || getStatus(c).key === activeFilter);
+  if (visible.length === 0) {
+    list.appendChild(make("li", "empty-msg", "Keine Karten in dieser Gruppe."));
+  }
+  for (const card of visible) {
     const state = getState(card);
     const status = getStatus(card);
 

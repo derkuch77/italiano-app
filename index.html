@@ -5,7 +5,7 @@
   <!-- Sorgt dafür, dass die Seite auf Tablet/Handy richtig skaliert -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Italiano – Karteikarten</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header>
@@ -48,7 +48,7 @@
   <main id="list-view" class="hidden">
     <!-- Großer Knopf zurück zur Hauptansicht -->
     <button id="btn-back" class="btn btn-reveal">← Zurück zum Lernen</button>
-    <!-- Zusammenfassung: wie viele Karten in welchem Zustand -->
+    <!-- Filter-Knöpfe: wie viele Karten in welchem Zustand (antippbar) -->
     <div id="summary" class="summary"></div>
     <!-- Hier fügt app.js für jede Karte einen Eintrag ein -->
     <ul id="card-list" class="card-list"></ul>
@@ -59,10 +59,10 @@
   </footer>
 
   <!-- Erst die Sätze laden, dann die Logik.
-       Das "?v=3" ist eine Versionsnummer: Bei jeder Änderung an den Dateien
+       Das "?v=4" ist eine Versionsnummer: Bei jeder Änderung an den Dateien
        um eins erhöhen, damit der Browser nicht die alte Version aus dem
        Zwischenspeicher nimmt. -->
-  <script src="cards.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="cards.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
