@@ -253,11 +253,7 @@ footer {
 }
 
 /* ---------- Ansicht "Alle Karten" ---------- */
-.list-hint {
-  margin: 14px 0 0;
-  color: var(--blau-grau);
-  font-size: 1rem;
-}
+.status-title { margin-top: 18px; }
 
 .summary {
   display: flex;

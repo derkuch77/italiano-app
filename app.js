@@ -87,13 +87,6 @@ function activeCards() {
   return CARDS.filter(c => selectedGrammar.has(c.gr));
 }
 
-// Text wie "Imperfetto + Futuro" oder "Alle Themen"
-function selectionText() {
-  return selectedGrammar.size === 0
-    ? "Alle Themen"
-    : GRAMMAR.filter(g => selectedGrammar.has(g)).join(" + ");
-}
-
 function toggleGrammar(g) {
   if (g === "all") {
     selectedGrammar.clear();
@@ -108,10 +101,17 @@ function toggleGrammar(g) {
   renderChips();
   recent = [];
   showCard(); // sofort eine Karte aus der neuen Auswahl zeigen
+  if (showingList) renderList();
 }
 
+// Die Knöpfe stehen zweimal: auf der Lernseite und in "Alle Karten".
+// Beide zeigen dieselbe Auswahl.
 function renderChips() {
-  const box = el("grammar-chips");
+  renderChipsInto(el("grammar-chips"));
+  renderChipsInto(el("grammar-chips-list"));
+}
+
+function renderChipsInto(box) {
   box.innerHTML = "";
   const entries = [["all", "Alle", CARDS.length]]
     .concat(GRAMMAR.map(g => [g, g, CARDS.filter(c => c.gr === g).length]));
@@ -225,8 +225,6 @@ function renderList() {
   ];
   // Die Liste zeigt nur Karten der gewählten Grammatik
   const pool = activeCards();
-  el("list-hint").textContent =
-    `Grammatik: ${selectionText()} · ${pool.length} Karten (auf der Lernseite änderbar)`;
 
   const summary = el("summary");
   summary.innerHTML = "";
